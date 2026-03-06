@@ -1,0 +1,36 @@
+/* GMC Autopilot Overlay Styles */
+.gmc-notification {
+  position: fixed; bottom: 24px; right: 24px; z-index: 2147483647;
+  padding: 14px 24px; border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px; font-weight: 600; color: #fff;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  opacity: 0; transform: translateY(16px);
+  transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+  pointer-events: none;
+}
+.gmc-notification--visible { opacity: 1; transform: translateY(0); }
+.gmc-notification--success { background: linear-gradient(135deg, #1b6b35, #28a745); }
+.gmc-notification--warning { background: linear-gradient(135deg, #b86e00, #e8a500); color: #1a1a1a; }
+.gmc-notification--error { background: linear-gradient(135deg, #8b1a1a, #dc3545); }
+#gmc-scrape-fab { position: fixed; bottom: 24px; left: 24px; z-index: 2147483647; }
+.gmc-fab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 50px;
+  background: linear-gradient(135deg, #c5382a, #e85a4f);
+  color: #fff; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(197,56,42,0.4);
+  transition: all 0.2s ease; user-select: none;
+}
+.gmc-fab:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(197,56,42,0.5); }
+.gmc-fab--loading { opacity: 0.7; pointer-events: none; }
+.gmc-fab--loading .gmc-fab__icon { animation: gmc-spin 1s linear infinite; }
+@keyframes gmc-spin { to { transform: rotate(360deg); } }
+.gmc-fab__icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+}
+.gmc-fab__label { letter-spacing: 0.3px; }

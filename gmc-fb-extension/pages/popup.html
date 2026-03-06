@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Newby GMC Marketing</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0c0f14;--card:#151920;--border:#252d3a;--text:#e8ecf2;--muted:#7a8599;--accent:#c5382a;--glow:rgba(197,56,42,0.3);--gold:#d4a847;--green:#32a866}
+body{width:380px;min-height:480px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+.header{padding:20px 20px 16px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#131720,var(--bg))}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#e8564a);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 4px 16px var(--glow)}
+.title{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.1}
+.subtitle{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+.stat{background:var(--bg);padding:14px 12px;text-align:center}
+.stat__val{font-size:22px;font-weight:700;line-height:1}
+.stat__val--r{color:#e8564a}.stat__val--g{color:var(--gold)}.stat__val--gr{color:var(--green)}
+.stat__lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.actions{padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.actions__title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:4px}
+.action-btn{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;text-decoration:none;color:var(--text)}
+.action-btn:hover{background:#1c2230;border-color:var(--accent);box-shadow:0 2px 12px var(--glow);transform:translateY(-1px)}
+.action-btn__icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.icon--red{background:rgba(197,56,42,.15)}.icon--blue{background:rgba(59,130,246,.15)}.icon--gold{background:rgba(212,168,71,.15)}.icon--green{background:rgba(50,168,102,.15)}
+.action-btn__text{flex:1}.action-btn__label{font-size:13px;font-weight:600}.action-btn__desc{font-size:11px;color:var(--muted);margin-top:1px}
+.action-btn__arrow{color:var(--muted);font-size:14px;transition:transform .2s}.action-btn:hover .action-btn__arrow{transform:translateX(3px);color:#e8564a}
+.upcoming{padding:0 20px 16px}.upcoming__title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px}
+.upcoming__item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:6px}
+.upcoming__dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}.upcoming__dot--scheduled{background:var(--gold)}.upcoming__dot--ready{background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(50,168,102,.4)}50%{box-shadow:0 0 0 6px rgba(50,168,102,0)}}
+.upcoming__vehicle{font-size:12px;font-weight:600}.upcoming__time{font-size:10px;color:var(--muted)}
+.upcoming__empty{text-align:center;padding:18px;color:var(--muted);font-size:12px;font-style:italic}
+.footer{padding:12px 20px;border-top:1px solid var(--border);text-align:center}
+.footer__btn{display:inline-flex;align-items:center;gap:6px;padding:8px 20px;background:linear-gradient(135deg,var(--accent),#e8564a);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border:none;border-radius:8px;cursor:pointer;text-decoration:none;box-shadow:0 4px 16px var(--glow);transition:all .2s}
+.footer__btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--glow)}
+</style>
+</head>
+<body>
+<div class="header"><div class="brand"><div class="logo">G</div><div><div class="title">Marketing Autopilot</div><div class="subtitle">Newby Buick GMC</div></div></div></div>
+<div class="stats">
+<div class="stat"><div class="stat__val stat__val--r" id="stat-scheduled">0</div><div class="stat__lbl">Scheduled</div></div>
+<div class="stat"><div class="stat__val stat__val--g" id="stat-posted">0</div><div class="stat__lbl">Posted</div></div>
+<div class="stat"><div class="stat__val stat__val--gr" id="stat-engagement">0</div><div class="stat__lbl">Engagement</div></div>
+</div>
+<div class="actions">
+<div class="actions__title">Quick Actions</div>
+<a href="#" class="action-btn" id="btn-scrape"><div class="action-btn__icon icon--red">🌐</div><div class="action-btn__text"><div class="action-btn__label">Scrape Inventory</div><div class="action-btn__desc">Pull vehicles from newbybuick.com</div></div><span class="action-btn__arrow">→</span></a>
+<a href="#" class="action-btn" id="btn-new-post"><div class="action-btn__icon icon--blue">✏️</div><div class="action-btn__text"><div class="action-btn__label">Create Post</div><div class="action-btn__desc">Generate marketing content</div></div><span class="action-btn__arrow">→</span></a>
+<a href="#" class="action-btn" id="btn-inventory"><div class="action-btn__icon icon--gold">🚗</div><div class="action-btn__text"><div class="action-btn__label">Inventory</div><div class="action-btn__desc">View scraped vehicles</div></div><span class="action-btn__arrow">→</span></a>
+<a href="#" class="action-btn" id="btn-schedule"><div class="action-btn__icon icon--gold">📅</div><div class="action-btn__text"><div class="action-btn__label">Schedule</div><div class="action-btn__desc">Upcoming posts</div></div><span class="action-btn__arrow">→</span></a>
+<a href="#" class="action-btn" id="btn-analytics"><div class="action-btn__icon icon--green">📊</div><div class="action-btn__text"><div class="action-btn__label">Analytics</div><div class="action-btn__desc">Track performance</div></div><span class="action-btn__arrow">→</span></a>
+</div>
+<div class="upcoming"><div class="upcoming__title">Next Up</div><div id="upcoming-list"></div></div>
+<div class="footer"><a href="#" class="footer__btn" id="btn-dashboard">Open Full Dashboard →</a></div>
+<script src="../js/popup.js"></script>
+</body>
+</html>
